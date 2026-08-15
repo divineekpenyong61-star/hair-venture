@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hairtime Ventures — Ikeja, Lagos (Navy/Red/Gold)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1730;
+    --ink-soft:#1C2747;
+    --cream:#F5F2EA;
+    --cream-dim:#D9DCE8;
+    --gold:#E3A937;
+    --gold-soft:#EFC978;
+    --rust:#C22A2A;
+    --line: rgba(245,242,234,0.14);
+    --radius: 2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Manrope', sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Bricolage Grotesque', sans-serif;
+    font-weight:700;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-size:12.5px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--rust);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;height:2px;background:var(--rust);display:inline-block;
+  }
+  button, .btn{
+    font-family:'Manrope', sans-serif;
+    font-weight:700;
+    font-size:14.5px;
+    letter-spacing:.02em;
+    cursor:pointer;
+    border:none;
+    padding:15px 26px;
+    border-radius:var(--radius);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:transform .18s ease, background .18s ease, color .18s ease;
+  }
+  .btn-primary{background:var(--rust);color:var(--cream);}
+  .btn-primary:hover{background:#a63f26; transform:translateY(-2px);}
+  .btn-ghost{background:transparent;color:var(--cream);border:1.5px solid rgba(247,240,228,0.55);}
+  .btn-ghost:hover{background:rgba(247,240,228,0.12); transform:translateY(-2px);}
+  .btn-dark{background:var(--ink);color:var(--cream);}
+  .btn-dark:hover{background:#000; transform:translateY(-2px);}
+  :focus-visible{outline:2.5px solid var(--gold); outline-offset:3px;}
+
+  /* Wave divider — signature element: styled like a hair strand / comb pass */
+  .wave{
+    width:100%;
+    height:46px;
+    display:block;
+  }
+  .wave path{fill:none; stroke-width:2.5;}
+
+  /* NAV */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:rgba(23,19,16,0.0);
+    backdrop-filter:none;
+    transition: background .3s ease, backdrop-filter .3s ease;
+  }
+  header.scrolled{
+    background:rgba(23,19,16,0.92);
+    backdrop-filter:blur(6px);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 28px;
+    max-width:1180px; margin:0 auto;
+  }
+  .logo{
+    color:var(--cream);
+    font-family:'Bricolage Grotesque', sans-serif;
+    font-weight:800;
+    font-size:18px;
+    letter-spacing:.02em;
+  }
+  .logo span{color:var(--gold);}
+  .nav-links{display:flex; align-items:center; gap:34px;}
+  .nav-links a{
+    color:var(--cream-dim);
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:.02em;
+  }
+  .nav-links a:hover{color:var(--gold);}
+  .nav-cta{display:flex; gap:10px;}
+  .nav-toggle{display:none;}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:flex-end;
+    background:
+      linear-gradient(180deg, rgba(15,23,48,0.55) 0%, rgba(15,23,48,0.35) 30%, rgba(15,23,48,0.92) 100%),
+      repeating-linear-gradient(120deg, #1c2747 0px, #1c2747 2px, #263258 2px, #263258 60px);
+    background-size:cover;
+    overflow:hidden;
+  }
+  .hero-photo-note{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    color:rgba(247,240,228,0.35);
+    font-size:13px; letter-spacing:.08em; text-transform:uppercase;
+    pointer-events:none;
+    z-index:0;
+  }
+  .hero-inner{
+    position:relative; z-index:1;
+    width:100%;
+    padding:160px 28px 80px;
+    max-width:1180px; margin:0 auto;
+  }
+  .hero-tag{
+    color:var(--gold-soft);
+    font-size:13px; letter-spacing:.18em; text-transform:uppercase; font-weight:700;
+    margin-bottom:22px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .hero h1{
+    color:var(--cream);
+    font-size:clamp(42px, 8vw, 92px);
+    line-height:0.98;
+    max-width:14ch;
+  }
+  .hero-sub{
+    color:var(--cream-dim);
+    font-size:clamp(17px, 2.2vw, 21px);
+    font-weight:500;
+    margin-top:22px;
+    max-width:36ch;
+  }
+  .hero-meta{
+    display:flex; align-items:center; gap:8px;
+    color:var(--cream-dim);
+    font-size:14px;
+    margin-top:26px;
+  }
+  .hero-actions{
+    display:flex; flex-wrap:wrap; gap:14px;
+    margin-top:38px;
+  }
+
+  section{padding:96px 0;}
+  .section-head{
+    display:flex; align-items:flex-end; justify-content:space-between;
+    gap:24px; margin-bottom:52px; flex-wrap:wrap;
+  }
+  .section-head h2{
+    font-size:clamp(30px, 4vw, 46px);
+    margin-top:14px;
+    max-width:16ch;
+  }
+
+  /* SERVICES */
+  .services{background:var(--cream);}
+  .service-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:1px;
+    background:var(--ink);
+    border:1px solid var(--ink);
+  }
+  .service-card{
+    background:var(--cream);
+    padding:34px 22px;
+    min-height:230px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    transition:background .2s ease;
+  }
+  .service-card:hover{background:var(--cream-dim);}
+  .service-card svg{width:30px; height:30px; stroke:var(--rust); fill:none; stroke-width:1.6;}
+  .service-name{
+    font-family:'Bricolage Grotesque', sans-serif;
+    font-weight:700; font-size:17px; margin-top:22px;
+  }
+  .service-line{font-size:13.5px; color:#5c5346; margin-top:6px;}
+  .services-cta{margin-top:44px; text-align:center;}
+
+  /* GALLERY */
+  .gallery{background:var(--ink); color:var(--cream);}
+  .gallery .section-head h2{color:var(--cream);}
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    grid-auto-rows:170px;
+    gap:10px;
+  }
+  .g-item{
+    position:relative;
+    border-radius:var(--radius);
+    overflow:hidden;
+    background:repeating-linear-gradient(135deg, #1c2747 0px, #1c2747 3px, #263258 3px, #263258 40px);
+    display:flex; align-items:flex-end;
+  }
+  .g-item span{
+    font-size:11.5px; letter-spacing:.06em; text-transform:uppercase;
+    color:rgba(247,240,228,0.55);
+    padding:12px;
+  }
+  .g-item.tall{grid-row:span 2;}
+  .g-item.wide{grid-column:span 2;}
+
+  /* WHY */
+  .why{
+    background:var(--rust);
+    color:var(--cream);
+    text-align:center;
+  }
+  .why .eyebrow{color:var(--ink); }
+  .why .eyebrow::before{background:var(--ink);}
+  .why h2{
+    font-size:clamp(28px, 4vw, 44px);
+    max-width:20ch; margin:18px auto 0;
+  }
+  .why-stats{
+    display:flex; justify-content:center; gap:64px;
+    margin-top:52px; flex-wrap:wrap;
+  }
+  .stat-num{
+    font-family:'Bricolage Grotesque', sans-serif;
+    font-weight:800;
+    font-size:48px;
+  }
+  .stat-label{
+    font-size:13px; letter-spacing:.06em; text-transform:uppercase;
+    color:rgba(23,19,16,0.7); margin-top:6px; font-weight:600;
+  }
+
+  /* FIND US */
+  .find{background:var(--cream);}
+  .find-grid{
+    display:grid; grid-template-columns:1fr 1.3fr; gap:0;
+    border:1px solid var(--ink);
+  }
+  .find-info{
+    background:var(--ink); color:var(--cream);
+    padding:52px 44px;
+    display:flex; flex-direction:column; justify-content:center;
+  }
+  .find-info h3{font-size:26px; margin-bottom:16px;}
+  .find-addr{color:var(--cream-dim); font-size:15.5px; line-height:1.7;}
+  .find-info .btn{margin-top:28px; width:fit-content;}
+  .map-embed{min-height:380px; background:#1c2747;}
+  .map-embed iframe{width:100%; height:100%; min-height:380px; border:0; filter:grayscale(0.15) contrast(1.05);}
+
+  /* FINAL CTA */
+  .final{
+    background:var(--ink);
+    color:var(--cream);
+    text-align:center;
+    padding:120px 0;
+    position:relative;
+  }
+  .final h2{
+    font-size:clamp(34px, 6vw, 64px);
+    max-width:16ch; margin:0 auto;
+  }
+  .final p{color:var(--cream-dim); margin-top:16px; font-size:17px;}
+  .final-actions{
+    display:flex; justify-content:center; gap:16px; margin-top:40px; flex-wrap:wrap;
+  }
+
+  footer{
+    background:var(--ink); color:var(--cream-dim);
+    border-top:1px solid var(--line);
+    padding:36px 0;
+    font-size:13.5px;
+  }
+  .foot-row{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
+  }
+
+  @media (max-width: 900px){
+    .nav-links, .nav-cta{display:none;}
+    .service-grid{grid-template-columns:repeat(2, 1fr);}
+    .gallery-grid{grid-template-columns:repeat(2, 1fr);}
+    .find-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width: 560px){
+    .service-grid{grid-template-columns:1fr;}
+    .why-stats{gap:36px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <nav>
+    <div class="logo">HAIRTIME <span>VENTURES</span></div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#why">Reviews</a>
+      <a href="#find">Find Us</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#" class="btn btn-ghost">WhatsApp</a>
+      <a href="#" class="btn btn-primary">Book Now</a>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-photo-note">[ Hero background: your best haircut / styling photo goes here ]</div>
+  <div class="hero-inner">
+    <div class="hero-tag">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+      Ikeja, Lagos
+    </div>
+    <h1>Look Good.<br>Feel Good.<br>Be You.</h1>
+    <p class="hero-sub">Hairtime Ventures — cuts, braids and grooming for people who take their look seriously.</p>
+    <div class="hero-meta">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      17 Adeniyi Jones, Oba Akran, Ikeja
+    </div>
+    <div class="hero-actions">
+      <a href="#" class="btn btn-primary">Book an Appointment</a>
+      <a href="#" class="btn btn-ghost">WhatsApp Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">What we do</div>
+        <h2>Every chair, every service, done properly.</h2>
+      </div>
+    </div>
+  </div>
+  <div class="service-grid">
+    <div class="service-card">
+      <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>
+      <div>
+        <div class="service-name">Haircut</div>
+        <div class="service-line">Fades, tapers &amp; sharp lineups.</div>
+      </div>
+    </div>
+    <div class="service-card">
+      <svg viewBox="0 0 24 24"><path d="M6 3c0 4 3 4 3 8s-3 4-3 8M12 3c0 4 3 4 3 8s-3 4-3 8M18 3c0 4 3 4 3 8s-3 4-3 8"/></svg>
+      <div>
+        <div class="service-name">Hair Styling &amp; Braiding</div>
+        <div class="service-line">Braids, weaves &amp; styling for every occasion.</div>
+      </div>
+    </div>
+    <div class="service-card">
+      <svg viewBox="0 0 24 24"><path d="M9 11V6a3 3 0 0 1 6 0v5"/><path d="M6 11h12l-1 8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2l-1-8z"/></svg>
+      <div>
+        <div class="service-name">Manicure</div>
+        <div class="service-line">Neat, healthy hands, done with care.</div>
+      </div>
+    </div>
+    <div class="service-card">
+      <svg viewBox="0 0 24 24"><path d="M4 16c0-4 2-9 8-9s8 5 8 9"/><path d="M2 16h20v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-3z"/></svg>
+      <div>
+        <div class="service-name">Pedicure</div>
+        <div class="service-line">Foot care that finishes the look.</div>
+      </div>
+    </div>
+    <div class="service-card">
+      <svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="1"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <div>
+        <div class="service-name">Men's Accessories</div>
+        <div class="service-line">Grooming kits, caps &amp; the finishing touches.</div>
+      </div>
+    </div>
+    <div class="service-card">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 10h.01M15 10h.01M9 15c1 1 2 1.5 3 1.5s2-.5 3-1.5"/></svg>
+      <div>
+        <div class="service-name">Facial</div>
+        <div class="service-line">Cleanse, refresh &amp; leave with a glow.</div>
+      </div>
+    </div>
+    <div class="service-card">
+      <svg viewBox="0 0 24 24"><path d="M4 13c2-3 4-4 4-4s0 3 2 4 4-1 4-1 2 4 6 3"/><path d="M4 17c3 1 6 0 8-2 2 2 5 2 8 1"/></svg>
+      <div>
+        <div class="service-name">Body Massage</div>
+        <div class="service-line">Ease off, unwind, reset.</div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap services-cta">
+    <a href="#" class="btn btn-dark">View All Services</a>
+  </div>
+</section>
+
+<svg class="wave" viewBox="0 0 1200 46" preserveAspectRatio="none" style="background:var(--ink)">
+  <path d="M0 23 Q 50 0, 100 23 T 200 23 T 300 23 T 400 23 T 500 23 T 600 23 T 700 23 T 800 23 T 900 23 T 1000 23 T 1100 23 T 1200 23" stroke="#E3A937"/>
+</svg>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow" style="color:var(--gold)">From the chair</div>
+        <h2>Hairtime Gallery</h2>
+      </div>
+      <p style="color:var(--cream-dim); max-width:34ch; font-size:14.5px;">Pulled straight from our Instagram — real clients, real results.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-item tall"><span>[ IG photo: fresh fade, close-up ]</span></div>
+      <div class="g-item wide"><span>[ IG photo: braiding in progress ]</span></div>
+      <div class="g-item"><span>[ IG photo: finished braid style ]</span></div>
+      <div class="g-item"><span>[ IG photo: manicure detail ]</span></div>
+      <div class="g-item tall"><span>[ IG photo: client portrait, styled hair ]</span></div>
+      <div class="g-item"><span>[ IG photo: salon interior / chairs ]</span></div>
+      <div class="g-item wide"><span>[ IG photo: before &amp; after cut ]</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;">Why Hairtime</div>
+    <h2>Quality service. Professional care. A look you'll love.</h2>
+    <div class="why-stats">
+      <div>
+        <div class="stat-num">4.9 ★</div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+      <div>
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Reviews</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIND US -->
+<section class="find" id="find">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Location</div>
+        <h2>Find Us</h2>
+      </div>
+    </div>
+    <div class="find-grid">
+      <div class="find-info">
+        <h3>Come see us</h3>
+        <div class="find-addr">
+          17 Adeniyi Jones,<br>
+          Oba Akran, Ikeja,<br>
+          Lagos, Nigeria
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=17+Adeniyi+Jones+Oba+Akran+Ikeja+Lagos" target="_blank" class="btn btn-primary">Get Directions</a>
+      </div>
+      <div class="map-embed">
+        <iframe
+          src="https://www.google.com/maps?q=17+Adeniyi+Jones+Road,+Oba+Akran,+Ikeja,+Lagos&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Hairtime Ventures location map">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap">
+    <h2>Ready for your next look?</h2>
+    <p>Book your appointment with Hairtime Ventures today.</p>
+    <div class="final-actions">
+      <a href="#" class="btn btn-primary">Book Now</a>
+      <a href="#" class="btn btn-ghost">WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <div>HAIRTIME VENTURES — Ikeja, Lagos</div>
+    <div>17 Adeniyi Jones, Oba Akran, Ikeja</div>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  });
+</script>
+
+</body>
+</html>
